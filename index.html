@@ -1,0 +1,2966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081526" />
+    <meta name="description" content="بحث تعليمي تفاعلي يشرح دور الحوسبة الطرفية في المدن الذكية، وتدفق البيانات، وكفاءة الطاقة، والتحديات والتوصيات." />
+    <meta name="author" content="فريق بحث الحوسبة الطرفية والمدن الذكية" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:title" content="الحوسبة الطرفية والمدن الذكية | نحو كفاءة أعلى في استهلاك الطاقة" />
+    <meta property="og:description" content="رحلة بحثية تفاعلية لفهم معالجة البيانات قرب مصدرها ودورها المحتمل في خدمات المدن الذكية." />
+    <meta name="twitter:card" content="summary" />
+    <title>الحوسبة الطرفية والمدن الذكية | نحو كفاءة أعلى في استهلاك الطاقة</title>
+    <style>
+/* ==========================================================================
+   الحوسبة الطرفية والمدن الذكية — stylesheet
+   Dependency-free: no frameworks, no remote fonts, no build step.
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --navy-900: #06131f;
+  --navy-800: #0a1e30;
+  --navy-700: #102a42;
+  --navy-600: #17375a;
+
+  --teal: #20c7e8;
+  --teal-deep: #19a7a0;
+  --amber: #d6a84f;
+
+  --bg: #f4f7fa;
+  --surface: #ffffff;
+  --surface-alt: #eaf1f7;
+  --ink: #0a1a2b;
+  --ink-soft: #45607a;
+  --line: #d6e2ec;
+
+  --on-dark: #e8f2f8;
+  --on-dark-soft: #9fb8ca;
+  --line-dark: rgba(120, 180, 210, 0.22);
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow-soft: 0 18px 40px -28px rgba(8, 30, 50, 0.55);
+  --shadow-lift: 0 26px 55px -30px rgba(8, 30, 50, 0.65);
+
+  --font-display: "Noto Kufi Arabic", "Cairo", "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+
+  --shell-max: 1180px;
+  --shell-pad: clamp(1.15rem, 4vw, 3rem);
+}
+
+/* ---------- 2. Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.08rem);
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.28;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- 3. Utilities ---------- */
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+}
+
+.dark-section .eyebrow {
+  color: var(--teal);
+}
+
+.eyebrow span {
+  opacity: 0.5;
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(32, 199, 232, 0.18);
+}
+
+.micro-label,
+.chart-tag,
+.section-footnote,
+.table-note,
+.references-note,
+.hybrid-note {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.dark-section .section-footnote,
+.dark-section .references-note {
+  color: var(--on-dark-soft);
+}
+
+/* Scroll reveal — only active once JS confirms it is running. */
+.js .reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+  color: #04131c;
+  box-shadow: 0 16px 32px -18px rgba(32, 199, 232, 0.9);
+}
+
+.button-quiet {
+  border: 1px solid var(--line-dark);
+  color: var(--on-dark);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.button-quiet:hover {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.1);
+}
+
+.play-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+  font-size: 0.8rem;
+}
+
+/* ---------- 4. Skip link & reading progress ---------- */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--navy-900);
+  color: var(--on-dark);
+  font-weight: 700;
+  transition: inset-block-start 0.2s ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 0;
+}
+
+.reading-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 150;
+  height: 3px;
+  width: var(--progress, 0%);
+  background: linear-gradient(90deg, var(--teal), var(--teal-deep), var(--amber));
+  transition: width 0.1s linear;
+}
+
+/* ---------- 5. Header ---------- */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 120;
+  background: rgba(6, 19, 31, 0.82);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--line-dark);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 76px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--on-dark);
+}
+
+.wordmark-symbol {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+}
+
+.wordmark-symbol i {
+  width: 5px;
+  border-radius: 3px;
+  background: var(--teal);
+}
+
+.wordmark-symbol i:nth-child(1) {
+  height: 12px;
+  opacity: 0.55;
+}
+
+.wordmark-symbol i:nth-child(2) {
+  height: 22px;
+}
+
+.wordmark-symbol i:nth-child(3) {
+  height: 16px;
+  background: var(--amber);
+}
+
+.wordmark strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.wordmark small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--on-dark-soft);
+  letter-spacing: 0.05em;
+}
+
+.nav-panel {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--on-dark-soft);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--on-dark);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-links a.is-current {
+  color: var(--navy-900);
+  background: var(--teal);
+  font-weight: 700;
+}
+
+.nav-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  color: var(--on-dark);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.nav-reference:hover {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.12);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-sm);
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--on-dark);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(900px 480px at 82% 12%, rgba(32, 199, 232, 0.16), transparent 62%),
+    radial-gradient(700px 420px at 12% 88%, rgba(25, 167, 160, 0.14), transparent 60%),
+    var(--navy-900);
+  color: var(--on-dark);
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(700px 500px at 50% 30%, #000, transparent 78%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3rem, 6vw, 5rem);
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.3rem);
+  font-weight: 800;
+  margin-block: 1.1rem 0.6rem;
+}
+
+.hero-copy h1 span {
+  color: var(--teal);
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 0.9rem + 0.7vw, 1.4rem);
+  color: var(--amber);
+  margin-block-end: 1rem;
+}
+
+.hero-description {
+  max-width: 46ch;
+  color: var(--on-dark-soft);
+  margin-block-end: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-end: 2.2rem;
+}
+
+.hero-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+}
+
+.hero-notes span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--on-dark-soft);
+}
+
+.hero-notes i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-deep);
+  box-shadow: 0 0 0 3px rgba(25, 167, 160, 0.2);
+}
+
+.hero-visual {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.visual-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(32, 199, 232, 0.28);
+  pointer-events: none;
+}
+
+.orbit-one {
+  inset-block-start: 4%;
+  inset-inline: 2%;
+  aspect-ratio: 1;
+}
+
+.orbit-two {
+  inset-block-end: 6%;
+  inset-inline: 12%;
+  aspect-ratio: 1;
+  border-color: rgba(214, 168, 79, 0.22);
+}
+
+.city-art {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.45));
+}
+
+.visual-label {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-sm);
+  background: rgba(6, 19, 31, 0.86);
+  backdrop-filter: blur(6px);
+  font-size: 0.78rem;
+}
+
+.visual-label b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--on-dark);
+}
+
+.visual-label small {
+  display: block;
+  color: var(--on-dark-soft);
+  font-size: 0.72rem;
+}
+
+.label-edge {
+  inset-block-start: 12%;
+  inset-inline-start: -2%;
+}
+
+.label-cloud {
+  inset-block-end: 20%;
+  inset-inline-end: -1%;
+}
+
+.signal-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.cloud-glyph {
+  font-size: 1.1rem;
+  color: var(--teal);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(32, 199, 232, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(32, 199, 232, 0);
+  }
+}
+
+.hero-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-block-start: 1rem;
+  font-size: 0.84rem;
+  color: var(--on-dark-soft);
+}
+
+.caption-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse 2.8s ease-in-out infinite;
+}
+
+.scroll-cue {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding-block-end: 2.5rem;
+  font-size: 0.82rem;
+  color: var(--on-dark-soft);
+}
+
+.scroll-cue span {
+  display: block;
+  width: 26px;
+  height: 42px;
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  position: relative;
+}
+
+.scroll-cue span::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 50%;
+  width: 4px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--teal);
+  transform: translateX(-50%);
+  animation: cue 1.8s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+}
+
+/* ---------- 7. Sections ---------- */
+.section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.dark-section {
+  background:
+    radial-gradient(760px 400px at 88% 6%, rgba(32, 199, 232, 0.12), transparent 60%),
+    var(--navy-800);
+  color: var(--on-dark);
+}
+
+.dark-section h2,
+.dark-section h3 {
+  color: var(--on-dark);
+}
+
+.dark-section p {
+  color: var(--on-dark-soft);
+}
+
+.section h2 {
+  font-size: clamp(1.85rem, 1.2rem + 2.4vw, 2.9rem);
+  font-weight: 800;
+}
+
+.section h2 em {
+  font-style: normal;
+  color: var(--teal-deep);
+}
+
+.dark-section .section h2 em,
+.dark-section h2 em {
+  color: var(--teal);
+}
+
+.section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-block-end: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+.section-intro p {
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+/* Dark sections must win over the light-section default above. */
+.dark-section .section-intro p {
+  color: var(--on-dark-soft);
+}
+
+.section-footnote {
+  margin-block-start: 1.5rem;
+  text-align: center;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-block-end: clamp(2rem, 5vw, 3.2rem);
+}
+
+.intro-copy p + p {
+  margin-block-start: 1rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- 8. Why / signals ---------- */
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+  margin-block-end: 2rem;
+}
+
+.signal-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.signal-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+  box-shadow: var(--shadow-soft);
+}
+
+.signal-item b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+}
+
+.signal-item small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.icon-box {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(32, 199, 232, 0.12);
+  color: var(--teal-deep);
+}
+
+.icon-box svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.question-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--teal);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--surface), var(--surface-alt));
+  box-shadow: var(--shadow-soft);
+}
+
+.question-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.question-card h3 {
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
+  margin-block-start: 0.35rem;
+}
+
+.question-index {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  writing-mode: vertical-rl;
+}
+
+/* ---------- 9. Smart city domains ---------- */
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.domain-card {
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.domain-card:hover {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.06);
+}
+
+.domain-card summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.domain-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.domain-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(32, 199, 232, 0.14);
+  color: var(--teal);
+}
+
+.domain-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.domain-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--on-dark);
+}
+
+.domain-arrow {
+  color: var(--teal);
+  transition: transform 0.25s ease;
+}
+
+.domain-card[open] .domain-arrow {
+  transform: rotate(45deg);
+}
+
+.domain-card > p {
+  padding-inline: 1.15rem;
+  font-size: 0.88rem;
+  color: var(--on-dark-soft);
+}
+
+.domain-extra {
+  margin-block: 0.9rem;
+  padding: 0.9rem 1.15rem;
+  border-block-start: 1px solid var(--line-dark);
+  background: rgba(6, 19, 31, 0.5);
+}
+
+.domain-extra b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  margin-block-end: 0.3rem;
+}
+
+.domain-extra span {
+  font-size: 0.85rem;
+  color: var(--on-dark);
+}
+
+/* ---------- 10. Cloud vs edge ---------- */
+.compare-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  margin-block-end: 2.5rem;
+}
+
+.compare-card {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.cloud-card {
+  border-block-start: 4px solid var(--ink-soft);
+}
+
+.edge-card {
+  border-block-start: 4px solid var(--teal);
+}
+
+.compare-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.1rem;
+}
+
+.compare-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  color: var(--navy-700);
+}
+
+.edge-card .compare-icon {
+  background: rgba(32, 199, 232, 0.14);
+  color: var(--teal-deep);
+}
+
+.compare-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.micro-label {
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.compare-card h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.arabic-label {
+  color: var(--teal-deep);
+  font-weight: 700;
+  margin-block-end: 1rem;
+}
+
+.compare-card ul {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.compare-card li {
+  position: relative;
+  padding-inline-start: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.compare-card li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.72em;
+  inset-inline-start: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+/* Workflow diagram */
+.workflow-panel {
+  padding: clamp(1.5rem, 3.5vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--surface), var(--surface-alt));
+  box-shadow: var(--shadow-soft);
+}
+
+.workflow-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.8rem;
+}
+
+.workflow-heading h3 {
+  font-size: 1.25rem;
+  margin-block-start: 0.3rem;
+}
+
+.mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.mode-button {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mode-button.is-active {
+  background: var(--navy-800);
+  color: var(--teal);
+}
+
+.workflow-nodes {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.workflow-node {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 1.2rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: center;
+  transition: border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.workflow-node b {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+}
+
+.workflow-node small {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.node-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  color: var(--navy-700);
+}
+
+.node-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edge-node {
+  border-color: rgba(32, 199, 232, 0.5);
+}
+
+.edge-node .node-icon {
+  background: rgba(32, 199, 232, 0.16);
+  color: var(--teal-deep);
+}
+
+.workflow-connector {
+  position: relative;
+  width: 52px;
+  height: 2px;
+  background: var(--line);
+}
+
+.workflow-connector i {
+  position: absolute;
+  inset-block-start: -3px;
+  inset-inline-start: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: travel 2.6s linear infinite;
+}
+
+.connector-two i {
+  animation-delay: 1.3s;
+}
+
+@keyframes travel {
+  0% {
+    inset-inline-start: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    inset-inline-start: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+/* Cloud mode dims the edge node */
+.workflow-panel[data-current-mode="cloud"] .edge-node {
+  opacity: 0.45;
+  border-style: dashed;
+  border-color: var(--line);
+}
+
+.workflow-panel[data-current-mode="cloud"] .edge-node .node-icon {
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+}
+
+.workflow-panel[data-current-mode="cloud"] .connector-one i,
+.workflow-panel[data-current-mode="cloud"] .connector-two i {
+  background: var(--ink-soft);
+}
+
+.workflow-note {
+  margin-block-start: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-inline-start: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+  background: rgba(32, 199, 232, 0.08);
+  font-size: 0.92rem;
+}
+
+/* ---------- 11. Applications ---------- */
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.1rem;
+}
+
+.application-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.035);
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.application-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.07);
+}
+
+.application-art {
+  height: 118px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(120px 80px at 50% 40%, rgba(32, 199, 232, 0.16), transparent 70%);
+  display: grid;
+  place-items: center;
+}
+
+.application-art svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-glow {
+  stroke: var(--amber);
+  stroke-width: 2.4;
+}
+
+.application-index {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+}
+
+.application-card h3 {
+  font-size: 1.1rem;
+  color: var(--on-dark);
+}
+
+.application-card > p {
+  font-size: 0.88rem;
+  color: var(--on-dark-soft);
+}
+
+.application-detail,
+.application-benefit {
+  margin-block-start: 0.35rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+}
+
+.application-detail {
+  border: 1px solid var(--line-dark);
+  background: rgba(6, 19, 31, 0.45);
+}
+
+.application-benefit {
+  border-inline-start: 3px solid var(--amber);
+  background: rgba(214, 168, 79, 0.09);
+}
+
+.application-detail b,
+.application-benefit b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  margin-block-end: 0.25rem;
+}
+
+.application-benefit b {
+  color: var(--amber);
+}
+
+.application-detail span,
+.application-benefit span {
+  color: var(--on-dark);
+}
+
+/* ---------- 12. Data flow ---------- */
+.flow-map {
+  padding: clamp(1.5rem, 3.5vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.flow-step {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1.1rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  text-align: center;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.flow-step:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+}
+
+.flow-step.is-active {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.1);
+  box-shadow: 0 12px 26px -20px rgba(32, 199, 232, 0.9);
+}
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--teal-deep);
+}
+
+.step-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--navy-700);
+  border: 1px solid var(--line);
+}
+
+.flow-step.is-active .step-icon {
+  background: var(--navy-800);
+  color: var(--teal);
+  border-color: transparent;
+}
+
+.step-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flow-step b {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+}
+
+.flow-step small {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.flow-link {
+  align-self: center;
+  width: 100%;
+  min-width: 18px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+}
+
+.flow-explanation {
+  margin-block-start: 1.6rem;
+  padding: 1.2rem 1.4rem;
+  border-inline-start: 4px solid var(--teal);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  min-height: 96px;
+}
+
+.explanation-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--teal-deep);
+  margin-block-end: 0.4rem;
+}
+
+.flow-explanation p {
+  font-size: 0.95rem;
+}
+
+.flow-decoration {
+  margin-block-start: 1.4rem;
+  width: 100%;
+  height: 60px;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.flow-decoration circle {
+  fill: var(--teal);
+  stroke: none;
+}
+
+/* ---------- 13. Energy ---------- */
+.energy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.energy-mechanisms {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.energy-mechanisms article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.energy-mechanisms article:hover {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.07);
+}
+
+.energy-mechanisms article > span {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.energy-mechanisms b {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--on-dark);
+}
+
+.energy-mechanisms small {
+  display: block;
+  font-size: 0.83rem;
+  color: var(--on-dark-soft);
+}
+
+.energy-visual {
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  background: rgba(6, 19, 31, 0.55);
+}
+
+.chart-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-block-end: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  color: var(--on-dark);
+}
+
+.chart-tag {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  color: var(--amber);
+  font-size: 0.72rem;
+}
+
+.energy-chart {
+  width: 100%;
+  height: auto;
+}
+
+.chart-grid {
+  stroke: rgba(120, 180, 210, 0.16);
+  stroke-width: 1;
+  fill: none;
+}
+
+.chart-axis {
+  stroke: rgba(120, 180, 210, 0.45);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.chart-cloud-line {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+}
+
+.chart-edge-line {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2.5;
+}
+
+.chart-edge-area {
+  fill: url(#chart-area);
+}
+
+.energy-chart text {
+  fill: var(--on-dark-soft);
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-block-start: 1rem;
+  font-size: 0.82rem;
+  color: var(--on-dark-soft);
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chart-legend i {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-cloud {
+  background: var(--amber);
+}
+
+.legend-edge {
+  background: var(--teal);
+}
+
+.energy-caveat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.8rem;
+  margin-block-start: 1.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(214, 168, 79, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(214, 168, 79, 0.08);
+}
+
+.energy-caveat > span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--navy-900);
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+
+.energy-caveat p {
+  font-size: 0.84rem;
+  color: var(--on-dark);
+}
+
+.energy-equation {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  margin-block-start: 2rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px dashed var(--line-dark);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.energy-equation span {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+}
+
+.energy-equation strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.7rem);
+  color: var(--on-dark);
+}
+
+.energy-equation i {
+  font-style: normal;
+  color: var(--amber);
+}
+
+.energy-equation small {
+  color: var(--on-dark-soft);
+  font-size: 0.85rem;
+}
+
+/* ---------- 14. Comparison table ---------- */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1rem 1.2rem;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.comparison-table thead th {
+  background: var(--navy-800);
+  color: var(--on-dark);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+
+.comparison-table thead th:last-child {
+  color: var(--teal);
+}
+
+.comparison-table tbody th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-alt);
+  white-space: nowrap;
+}
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.comparison-table tbody td:last-child {
+  background: rgba(32, 199, 232, 0.05);
+}
+
+.table-note {
+  margin-block-start: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- 15. Challenges ---------- */
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.challenge-card {
+  padding: 1.4rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.challenge-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--amber);
+}
+
+.challenge-number {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(214, 168, 79, 0.14);
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin-block-end: 0.9rem;
+}
+
+.challenge-card h3 {
+  font-size: 1.05rem;
+  color: var(--on-dark);
+  margin-block-end: 0.4rem;
+}
+
+.challenge-card > p {
+  font-size: 0.87rem;
+  color: var(--on-dark-soft);
+  margin-block-end: 1rem;
+}
+
+.challenge-card > div {
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+  background: rgba(32, 199, 232, 0.08);
+}
+
+.challenge-card b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  margin-block-end: 0.25rem;
+}
+
+.challenge-card span {
+  font-size: 0.84rem;
+  color: var(--on-dark);
+}
+
+/* ---------- 16. Hybrid ---------- */
+.hybrid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.hybrid-stack {
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.hybrid-node {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+
+.node-devices {
+  border-inline-start: 4px solid var(--ink-soft);
+}
+
+.node-edge {
+  border-inline-start: 4px solid var(--teal);
+  background: rgba(32, 199, 232, 0.07);
+}
+
+.hybrid-node b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.hybrid-node small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.hybrid-flow-label {
+  text-align: center;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.hybrid-branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-block-start: 0.4rem;
+}
+
+.hybrid-branches > div {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: var(--bg);
+}
+
+.hybrid-branches span {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.hybrid-branches i {
+  display: block;
+  font-style: normal;
+  color: var(--teal);
+  margin-block: 0.2rem;
+}
+
+.hybrid-branches b {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+}
+
+.hybrid-branches small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  margin-block-start: 0.2rem;
+}
+
+.hybrid-roles {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.hybrid-roles article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.hybrid-roles article > span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--teal-deep);
+}
+
+.hybrid-roles b {
+  display: block;
+  font-family: var(--font-display);
+  margin-block-end: 0.2rem;
+}
+
+.hybrid-roles p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.hybrid-note {
+  padding: 0.9rem 1.1rem;
+  border-inline-start: 3px solid var(--amber);
+  background: rgba(214, 168, 79, 0.1);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 17. Findings ---------- */
+.findings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+}
+
+.finding-list,
+.recommendation-card {
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.recommendation-card {
+  border-color: rgba(32, 199, 232, 0.4);
+  background: rgba(32, 199, 232, 0.07);
+}
+
+.finding-list h3,
+.recommendation-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.15rem;
+  color: var(--on-dark);
+  margin-block-end: 1.2rem;
+}
+
+.heading-mark {
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.finding-list ul {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.finding-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.9rem;
+  padding-block-end: 0.8rem;
+  border-block-end: 1px solid var(--line-dark);
+  font-size: 0.9rem;
+  color: var(--on-dark);
+}
+
+.finding-list li:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+.finding-list li span {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--teal);
+}
+
+.recommendation-card ul {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.recommendation-card li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--on-dark);
+}
+
+.recommendation-card li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.recommendation-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-start: 1.4rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--line-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--amber);
+}
+
+/* ---------- 18. Team ---------- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+
+.team-member {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 2.2rem 1.4rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-5px);
+  border-color: var(--teal);
+  box-shadow: var(--shadow-lift);
+}
+
+.team-orbit {
+  position: absolute;
+  inset-block-start: -46px;
+  inset-inline: -46px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(32, 199, 232, 0.35);
+  pointer-events: none;
+}
+
+.team-index {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: var(--teal);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.team-member h3 {
+  font-size: 1.02rem;
+}
+
+/* ---------- 19. References ---------- */
+.reference-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.reference-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.reference-list li:hover {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.06);
+}
+
+.reference-number {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--teal);
+}
+
+.reference-list b {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--on-dark);
+}
+
+.reference-list small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--on-dark-soft);
+}
+
+.reference-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--on-dark);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.reference-list a:hover {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.12);
+}
+
+.reference-unlinked {
+  font-size: 0.8rem;
+  color: var(--on-dark-soft);
+  font-style: italic;
+}
+
+.references-note {
+  margin-block-start: 1.3rem;
+  text-align: center;
+}
+
+/* ---------- 20. Footer ---------- */
+.site-footer {
+  background: var(--navy-900);
+  color: var(--on-dark);
+  border-block-start: 1px solid var(--line-dark);
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.footer-project > p {
+  color: var(--on-dark-soft);
+  margin-block-start: 0.4rem;
+}
+
+.footer-team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-block-start: 1.2rem;
+}
+
+.footer-team span {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  align-self: center;
+}
+
+.footer-team b {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--on-dark);
+}
+
+.footer-links h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: var(--on-dark-soft);
+  margin-block-end: 1rem;
+}
+
+.footer-links a {
+  display: block;
+  padding-block: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--on-dark-soft);
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--teal);
+}
+
+.footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: start;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.footer-top:hover {
+  border-color: var(--teal);
+  background: rgba(32, 199, 232, 0.1);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-block: 1.2rem;
+  border-block-start: 1px solid var(--line-dark);
+  font-size: 0.78rem;
+  color: var(--on-dark-soft);
+}
+
+.back-to-top {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  z-index: 130;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+  background: var(--navy-800);
+  color: var(--teal);
+  font-size: 1.1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+
+.back-to-top.is-shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--teal);
+  color: var(--navy-900);
+}
+
+/* ---------- 21. Responsive ---------- */
+@media (max-width: 980px) {
+  .hero-grid,
+  .section-intro,
+  .section-grid,
+  .energy-grid,
+  .hybrid-layout,
+  .findings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-visual {
+    order: -1;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .question-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .question-index {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    padding: 1.2rem var(--shell-pad) 1.6rem;
+    background: var(--navy-900);
+    box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.8);
+    border-block-end: 1px solid var(--line-dark);
+    display: none;
+  }
+
+  .nav-panel.is-open {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+  }
+
+  .nav-links a {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .nav-reference {
+    justify-content: center;
+  }
+
+  .workflow-nodes {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-connector {
+    width: 2px;
+    height: 34px;
+    margin-inline: auto;
+  }
+
+  .workflow-connector i {
+    inset-block-start: 0;
+    inset-inline-start: -3px;
+    animation: travel-v 2.6s linear infinite;
+  }
+
+  .connector-two i {
+    animation-delay: 1.3s;
+  }
+
+  @keyframes travel-v {
+    0% {
+      inset-block-start: 0;
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      inset-block-start: calc(100% - 8px);
+      opacity: 0;
+    }
+  }
+
+  .flow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-link {
+    height: 2px;
+    min-height: 18px;
+    background: repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 12px);
+  }
+
+  .hybrid-branches {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button {
+    justify-content: center;
+  }
+
+  .reference-list li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .reference-list a {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .back-to-top {
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+  }
+}
+
+/* ---------- 22. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 23. Print ---------- */
+@media print {
+  .site-header,
+  .back-to-top,
+  .reading-progress,
+  .scroll-cue,
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .dark-section,
+  .hero,
+  .site-footer {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+</style>
+    
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
+    <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="تقدم القراءة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+    <header class="site-header" id="top">
+      <nav class="navbar shell" aria-label="التنقل الرئيسي">
+        <a class="wordmark" href="#home" aria-label="بداية الموقع">
+          <span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>بحث المدن الذكية</strong><small>الحوسبة الطرفية والطاقة</small></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="فتح قائمة التنقل">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-panel" id="main-navigation">
+          <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#smart-city">المدينة الذكية</a></li>
+            <li><a href="#computing">السحابة والطرف</a></li>
+            <li><a href="#applications">التطبيقات</a></li>
+            <li><a href="#energy">كفاءة الطاقة</a></li>
+            <li><a href="#findings">النتائج</a></li>
+          </ul>
+          <a class="nav-reference" href="#references">المراجع <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section-anchor" id="home" aria-labelledby="hero-title">
+        <div class="hero-grid shell">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> دراسة بحثية · بنية المدن المتصلة</p>
+            <h1 id="hero-title">الحوسبة الطرفية<br /><span>والمدن الذكية</span></h1>
+            <p class="hero-subtitle">نحو كفاءة أعلى في استهلاك الطاقة</p>
+            <p class="hero-description">كيف يمكن للمدن الذكية معالجة البيانات بالقرب من مصدرها، وتقليل زمن الاستجابة، وتحسين كفاءة استهلاك الطاقة؟</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#why">اكتشف البحث <span aria-hidden="true">←</span></a>
+              <a class="button button-quiet" href="#data-flow"><span class="play-mark" aria-hidden="true">↗</span> ابدأ رحلة الاستكشاف</a>
+            </div>
+            <div class="hero-notes" aria-label="محاور الدراسة">
+              <span><i aria-hidden="true"></i> معالجة أقرب للمصدر</span>
+              <span><i aria-hidden="true"></i> قرارات محلية أسرع</span>
+              <span><i aria-hidden="true"></i> كفاءة تُقاس على مستوى النظام</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal" aria-label="رسم توضيحي لمدينة ذكية مترابطة">
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <div class="visual-label label-edge"><span class="signal-dot"></span><span><b>Edge layer</b><small>معالجة قرب المصدر</small></span></div>
+            <div class="visual-label label-cloud"><span class="cloud-glyph" aria-hidden="true">☁</span><span><b>Cloud</b><small>تحليل وتخزين مركزي</small></span></div>
+            <svg class="city-art" viewBox="0 0 760 590" role="img" aria-labelledby="city-title city-desc">
+              <title id="city-title">مدينة ذكية متصلة</title>
+              <desc id="city-desc">مبانٍ ونقاط استشعار وإشارة مرور ومركبة وطاقة متجددة، تتبادل البيانات عبر عقد محلية ومنصة سحابية.</desc>
+              <defs>
+                <linearGradient id="sky-glow" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#20c7e8" stop-opacity=".2"/><stop offset="1" stop-color="#19a7a0" stop-opacity=".02"/></linearGradient>
+                <linearGradient id="tower-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#17375a"/><stop offset="1" stop-color="#0c1c32"/></linearGradient>
+                <linearGradient id="road-fill" x1="0" x2="1"><stop stop-color="#122640"/><stop offset="1" stop-color="#0b1a2e"/></linearGradient>
+                <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <ellipse cx="384" cy="488" rx="320" ry="70" fill="url(#sky-glow)"/>
+              <path d="M45 442 Q380 375 715 442 L706 476 Q380 532 54 476Z" fill="#0e2139" stroke="#23425f" stroke-width="2"/>
+              <path d="M72 449 Q380 399 688 449" fill="none" stroke="#20c7e8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 12"/>
+              <path d="M120 467 L264 441 M500 441 L642 467" stroke="#19a7a0" stroke-opacity=".34" stroke-width="2"/>
+              <path d="M80 426 L80 254 L151 232 L151 421Z" fill="url(#tower-fill)" stroke="#2c5474" stroke-width="2"/>
+              <path d="M159 420 L159 178 L254 145 L254 407Z" fill="url(#tower-fill)" stroke="#326080" stroke-width="2"/>
+              <path d="M261 407 L261 238 L314 220 L314 396Z" fill="#142e4b" stroke="#2a5271" stroke-width="2"/>
+              <path d="M324 399 L324 119 L418 92 L418 389Z" fill="url(#tower-fill)" stroke="#3b6b89" stroke-width="2"/>
+              <path d="M427 390 L427 201 L480 183 L480 394Z" fill="#132b47" stroke="#2b5877" stroke-width="2"/>
+              <path d="M490 403 L490 156 L592 187 L592 421Z" fill="url(#tower-fill)" stroke="#35627f" stroke-width="2"/>
+              <path d="M603 421 L603 275 L675 296 L675 435Z" fill="#10243d" stroke="#2a4d6c" stroke-width="2"/>
+              <path d="M324 119 L371 75 L418 92" fill="none" stroke="#4b8297" stroke-width="2"/>
+              <path d="M159 178 L205 136 L254 145" fill="none" stroke="#326080" stroke-width="2"/>
+              <g fill="#20c7e8" opacity=".77">
+                <path d="M95 278h15v23H95zM127 267h12v24h-12zM95 324h15v23H95zM127 313h12v24h-12zM95 370h15v23H95zM127 359h12v24h-12z"/>
+                <path d="M178 205h16v26h-16zM211 194h16v27h-16zM178 252h16v25h-16zM211 242h16v25h-16zM178 300h16v25h-16zM211 290h16v25h-16zM178 348h16v25h-16zM211 338h16v25h-16z"/>
+                <path d="M347 155h17v27h-17zM382 145h17v27h-17zM347 204h17v26h-17zM382 194h17v26h-17zM347 253h17v26h-17zM382 243h17v26h-17zM347 302h17v26h-17zM382 292h17v26h-17zM347 351h17v26h-17zM382 341h17v26h-17z"/>
+                <path d="M514 196h18v27h-18zM551 208h18v27h-18zM514 245h18v26h-18zM551 257h18v26h-18zM514 294h18v26h-18zM551 306h18v26h-18zM514 343h18v26h-18zM551 355h18v26h-18z"/>
+              </g>
+              <g fill="#d6a84f" opacity=".85"><path d="M281 265h12v17h-12zM281 303h12v17h-12zM281 341h12v17h-12zM450 226h12v18h-12zM450 266h12v18h-12zM450 306h12v18h-12zM625 310h11v18h-11zM650 317h11v18h-11z"/></g>
+              <path d="M55 445 Q184 345 299 384 T502 375 T704 415" fill="none" stroke="#20c7e8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 9"/>
+              <path d="M198 339 Q231 263 368 260 T558 268" fill="none" stroke="#19a7a0" stroke-opacity=".53" stroke-width="2" stroke-dasharray="4 9"/>
+              <path d="M367 256 Q361 192 381 112" fill="none" stroke="#20c7e8" stroke-opacity=".62" stroke-width="2" stroke-dasharray="3 8"/>
+              <g filter="url(#soft-glow)"><circle cx="198" cy="339" r="5" fill="#20c7e8"/><circle cx="368" cy="260" r="6" fill="#19a7a0"/><circle cx="558" cy="268" r="5" fill="#20c7e8"/><circle cx="381" cy="112" r="5" fill="#d6a84f"/></g>
+              <g transform="translate(615 375)"><path d="M0 25h36l9-15h20l13 15h12v17H0z" fill="#183a58" stroke="#46c5d5" stroke-width="2"/><path d="M44 12h16l10 12H39z" fill="#20c7e8" fill-opacity=".27" stroke="#46c5d5" stroke-width="1.5"/><circle cx="18" cy="43" r="6" fill="#081526" stroke="#6bc9d2" stroke-width="2"/><circle cx="71" cy="43" r="6" fill="#081526" stroke="#6bc9d2" stroke-width="2"/></g>
+              <g transform="translate(105 366)"><path d="M11 0v55M2 14h18M2 30h18M2 46h18" stroke="#9bb8c8" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="15" r="4" fill="#d6a84f"/><circle cx="11" cy="31" r="4" fill="#19a7a0"/><circle cx="11" cy="47" r="4" fill="#20c7e8"/></g>
+              <g transform="translate(46 324)" stroke="#d6a84f" fill="none" stroke-width="2"><path d="M13 18v52M13 29L0 14M13 29l13-17M13 29l-2-20"/><circle cx="13" cy="29" r="5" fill="#d6a84f"/><path d="M2 70h22" stroke="#8f784c"/></g>
+              <g transform="translate(353 420)"><rect width="50" height="24" rx="7" fill="#132b46" stroke="#20c7e8"/><circle cx="13" cy="28" r="4" fill="#081526" stroke="#87d3d9"/><circle cx="38" cy="28" r="4" fill="#081526" stroke="#87d3d9"/><path d="M13 12h24" stroke="#20c7e8" stroke-width="2" stroke-linecap="round"/></g>
+            </svg>
+            <div class="hero-caption"><span class="caption-pulse"></span> البيانات تتحرك، والقرار يبدأ من الميدان</div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#why"><span></span> مرّر لاكتشاف الفكرة</a>
+      </section>
+
+      <section class="section section-anchor intro-section" id="why" aria-labelledby="why-title">
+        <div class="shell section-grid">
+          <div class="section-heading reveal">
+            <p class="eyebrow">01 <span>/</span> التحدي الحضري</p>
+            <h2 id="why-title">لماذا نحتاج إلى<br /><em>مدن أكثر ذكاءً؟</em></h2>
+          </div>
+          <div class="intro-copy reveal">
+            <p>تنتج المدينة الحديثة تدفقات متواصلة من البيانات؛ من أجهزة الاستشعار والكاميرات، إلى أنظمة المرور وعدادات الكهرباء ومراقبة البيئة. تحويل كل هذه البيانات إلى خوادم سحابية بعيدة قد يزيد حركة الشبكة ويؤخر بعض الاستجابات.</p>
+            <p>تدرس هذه الصفحة كيف يمكن توزيع المعالجة بين الأجهزة الطرفية والمنصات السحابية، مع الانتباه إلى أن الأثر الفعلي يعتمد على تصميم البنية التحتية وحجم العمل.</p>
+          </div>
+        </div>
+        <div class="shell">
+          <div class="signal-grid reveal" aria-label="مصادر البيانات في المدينة">
+            <article class="signal-item"><span class="icon-box"><svg aria-hidden="true"><use href="#icon-sensor"/></svg></span><span><b>المستشعرات</b><small>قراءات المكان والظروف</small></span></article>
+            <article class="signal-item"><span class="icon-box"><svg aria-hidden="true"><use href="#icon-camera"/></svg></span><span><b>الكاميرات الذكية</b><small>رصد الحركة والمشهد</small></span></article>
+            <article class="signal-item"><span class="icon-box"><svg aria-hidden="true"><use href="#icon-traffic"/></svg></span><span><b>أنظمة المرور</b><small>حركة التقاطعات والطرق</small></span></article>
+            <article class="signal-item"><span class="icon-box"><svg aria-hidden="true"><use href="#icon-energy"/></svg></span><span><b>عدادات الكهرباء</b><small>استهلاك الشبكة والمباني</small></span></article>
+            <article class="signal-item"><span class="icon-box"><svg aria-hidden="true"><use href="#icon-leaf"/></svg></span><span><b>مراقبة البيئة</b><small>الهواء والضوضاء والطقس</small></span></article>
+          </div>
+          <div class="question-card reveal">
+            <span class="question-mark" aria-hidden="true">؟</span>
+            <div><p class="eyebrow">سؤال البحث</p><h3>كيف يمكن للحوسبة الطرفية أن تساعد المدن الذكية على تقليل نقل البيانات وتحسين سرعة الاستجابة وكفاءة الطاقة؟</h3></div>
+            <span class="question-index" aria-hidden="true">RQ / 01</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor dark-section" id="smart-city" aria-labelledby="smart-city-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">02 <span>/</span> منظومة حضرية</p><h2 id="smart-city-title">ما المدينة الذكية؟</h2></div><p>هي مدينة توظّف البيانات والاتصالات والتقنيات الرقمية لدعم خدماتها وإدارة مواردها. التقنية وسيلة لفهم الاحتياج وتحسين القرار، وليست غاية بحد ذاتها.</p></div>
+          <div class="domain-grid">
+            <details class="domain-card reveal"><summary><span class="domain-icon"><svg aria-hidden="true"><use href="#icon-transit"/></svg></span><span class="domain-title">النقل الذكي</span><span class="domain-arrow" aria-hidden="true">↗</span></summary><p>يربط معلومات الحركة بالنقل العام وإشارات المرور.</p><div class="domain-extra"><b>مثال</b><span>تعديل توقيت الإشارة وفق تدفق المركبات عند التقاطع.</span></div></details>
+            <details class="domain-card reveal"><summary><span class="domain-icon"><svg aria-hidden="true"><use href="#icon-energy"/></svg></span><span class="domain-title">الطاقة الذكية</span><span class="domain-arrow" aria-hidden="true">↗</span></summary><p>تتابع استهلاك الكهرباء وتدعم تنسيق الموارد.</p><div class="domain-extra"><b>مثال</b><span>عدادات ذكية ترسل قراءات مختارة لمتابعة أنماط الاستخدام.</span></div></details>
+            <details class="domain-card reveal"><summary><span class="domain-icon"><svg aria-hidden="true"><use href="#icon-light"/></svg></span><span class="domain-title">الإنارة الذكية</span><span class="domain-arrow" aria-hidden="true">↗</span></summary><p>تكيّف الإضاءة مع الوقت والبيئة والحركة.</p><div class="domain-extra"><b>مثال</b><span>وحدة تحكم تضبط مستوى الضوء مع الحفاظ على السلامة.</span></div></details>
+            <details class="domain-card reveal"><summary><span class="domain-icon"><svg aria-hidden="true"><use href="#icon-leaf"/></svg></span><span class="domain-title">البيئة الذكية</span><span class="domain-arrow" aria-hidden="true">↗</span></summary><p>تجمع مؤشرات البيئة لتسهيل رصد التغيرات.</p><div class="domain-extra"><b>مثال</b><span>مستشعرات جودة الهواء ترصد قراءة غير معتادة قرب طريق مزدحم.</span></div></details>
+            <details class="domain-card reveal"><summary><span class="domain-icon"><svg aria-hidden="true"><use href="#icon-building"/></svg></span><span class="domain-title">المباني الذكية</span><span class="domain-arrow" aria-hidden="true">↗</span></summary><p>تنسق الإضاءة والتكييف والتشغيل استناداً إلى الاستخدام.</p><div class="domain-extra"><b>مثال</b><span>أنظمة المبنى تراجع الإشغال ودرجة الحرارة محلياً.</span></div></details>
+          </div>
+          <p class="section-footnote">اختر بطاقة لعرض مثال تطبيقي إضافي.</p>
+        </div>
+      </section>
+
+      <section class="section section-anchor" id="computing" aria-labelledby="computing-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">03 <span>/</span> أين تتم المعالجة؟</p><h2 id="computing-title">السحابة أم الطرف؟</h2></div><p>الفرق الأساسي هو مكان المعالجة. لا يلغي الطرف السحابة؛ بل يضيف طبقة قريبة تساعد على اختيار ما يحتاج قراراً محلياً وما يستفيد من التحليل المركزي.</p></div>
+          <div class="compare-cards">
+            <article class="compare-card cloud-card reveal"><div class="compare-card-top"><span class="compare-icon"><svg aria-hidden="true"><use href="#icon-cloud"/></svg></span><span class="micro-label">المركز البعيد</span></div><h3>Cloud Computing</h3><p class="arabic-label">الحوسبة السحابية</p><ul><li>تُنقل البيانات إلى مراكز بيانات مركزية، قد تكون بعيدة.</li><li>تتم المعالجة والتخزين في المنصة المركزية.</li><li>مناسبة للتحليل واسع النطاق والتخزين طويل الأمد.</li></ul></article>
+            <article class="compare-card edge-card reveal"><div class="compare-card-top"><span class="compare-icon"><svg aria-hidden="true"><use href="#icon-node"/></svg></span><span class="micro-label">قريب من المصدر</span></div><h3>Edge Computing</h3><p class="arabic-label">الحوسبة الطرفية</p><ul><li>تُعالج البيانات قرب الجهاز أو مكان تولّدها.</li><li>يمكن اتخاذ قرارات محلية بسرعة، بحسب التطبيق.</li><li>تُرسل النتائج المهمة أو البيانات المختارة إلى السحابة.</li></ul></article>
+          </div>
+
+          <div class="workflow-panel reveal" id="workflow-diagram" data-current-mode="edge">
+            <div class="workflow-heading"><div><p class="eyebrow">استكشف مسار البيانات</p><h3>من الجهاز إلى المنصة</h3></div><div class="mode-switch" role="group" aria-label="اختر أسلوب معالجة البيانات"><button type="button" class="mode-button" data-mode="cloud" aria-pressed="false">مسار سحابي</button><button type="button" class="mode-button is-active" data-mode="edge" aria-pressed="true">مسار طرفي + سحابي</button></div></div>
+            <div class="workflow-nodes" aria-label="مخطط بنية معالجة البيانات">
+              <div class="workflow-node device-node"><span class="node-icon"><svg aria-hidden="true"><use href="#icon-sensor"/></svg></span><b>أجهزة المدينة</b><small>جمع البيانات</small></div>
+              <span class="workflow-connector connector-one" aria-hidden="true"><i></i></span>
+              <div class="workflow-node edge-node"><span class="node-icon"><svg aria-hidden="true"><use href="#icon-node"/></svg></span><b>المعالجة الطرفية</b><small>قرار قريب من المصدر</small></div>
+              <span class="workflow-connector connector-two" aria-hidden="true"><i></i></span>
+              <div class="workflow-node cloud-node"><span class="node-icon"><svg aria-hidden="true"><use href="#icon-cloud"/></svg></span><b>المنصة السحابية</b><small>تحليل وتخزين أوسع</small></div>
+            </div>
+            <p class="workflow-note" id="workflow-note" aria-live="polite">تعالج العقدة الطرفية البيانات المناسبة محلياً، ثم ترسل إلى السحابة ما يلزم للتحليل الأوسع أو التخزين.</p>
+            <p class="section-footnote">الحوسبة الطرفية تكمل السحابة؛ توزيع العمل بينهما يعتمد على متطلبات الخدمة.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor dark-section applications-section" id="applications" aria-labelledby="applications-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">04 <span>/</span> من الفكرة إلى الشارع</p><h2 id="applications-title">تطبيقات في المدينة</h2></div><p>أمثلة توضيحية على توزيع العمل بين أجهزة محلية ومنصات مركزية. الفوائد الممكنة ليست مضمونة؛ فهي مرتبطة بالبيانات والتصميم والتشغيل.</p></div>
+          <div class="application-grid">
+            <article class="application-card reveal"><div class="application-art art-traffic"><svg viewBox="0 0 190 135" role="img" aria-label="رسم إشارة مرور متصلة"><path d="M18 103h154M38 115h114"/><path d="M89 19v87"/><rect x="72" y="19" width="34" height="72" rx="10"/><circle cx="89" cy="35" r="7"/><circle cx="89" cy="55" r="7"/><circle cx="89" cy="75" r="7"/><path d="M27 89h30l10 13H18z"/><circle cx="29" cy="104" r="5"/><circle cx="55" cy="104" r="5"/><path class="art-glow" d="M111 42h35M111 58h50"/></svg></div><span class="application-index">A / 01</span><h3>إشارات المرور الذكية</h3><p>تُحلّل بيانات الحركة عند التقاطع لتساعد في تعديل توقيت الإشارة وفق الظروف المحلية.</p><div class="application-detail"><b>دور الطرف</b><span>معالجة قراءات المستشعرات قرب التقاطع وإرسال ملخصات للمنصة.</span></div><div class="application-benefit"><b>فائدة محتملة</b><span>استجابة أسرع لتغير الحركة؛ ويعتمد الأثر على دقة البيانات والتنسيق بين التقاطعات.</span></div></article>
+            <article class="application-card reveal"><div class="application-art art-transit"><svg viewBox="0 0 190 135" role="img" aria-label="رسم حافلة نقل عام متصلة"><path d="M14 105h162M27 115h136"/><rect x="36" y="37" width="118" height="57" rx="14"/><path d="M49 49h32v24H49zM89 49h25v24H89zM121 49h20v24h-20z"/><path d="M48 82h91"/><circle cx="59" cy="97" r="9"/><circle cx="131" cy="97" r="9"/><path class="art-glow" d="M25 29q18-20 36 0M18 20q26-30 52 0"/></svg></div><span class="application-index">B / 02</span><h3>النقل العام الذكي</h3><p>تعالج الأنظمة المحلية بيانات المركبات والمحطات، بينما تدرس السحابة الأنماط على مستوى المدينة.</p><div class="application-detail"><b>دور الطرف</b><span>تحليل بيانات الموقع والحالة التشغيلية قرب المركبة أو المحطة.</span></div><div class="application-benefit"><b>فائدة محتملة</b><span>معلومات محلية أسرع مع الاستفادة من التحليل المركزي للتخطيط الأوسع.</span></div></article>
+            <article class="application-card reveal"><div class="application-art art-light"><svg viewBox="0 0 190 135" role="img" aria-label="رسم مصباح شارع ذكي"><path d="M87 31v77M77 108h20M87 31q0-15 17-15h22q13 0 13 12v5h-36"/><path class="art-glow" d="M103 44q20 13 0 28M113 36q31 20 0 43M124 29q42 27 0 57"/><circle cx="88" cy="39" r="5"/><path d="M32 107h125"/></svg></div><span class="application-index">C / 03</span><h3>إنارة الشوارع</h3><p>تستجيب وحدات التحكم للحركة والظروف المحيطة مع مراعاة مستوى الإضاءة المطلوب للسلامة.</p><div class="application-detail"><b>دور الطرف</b><span>تجمع المستشعرات محلياً وتعدّل الإنارة عبر متحكم قريب.</span></div><div class="application-benefit"><b>فائدة محتملة</b><span>مواءمة التشغيل مع الحاجة الفعلية بدلاً من إعداد ثابت طوال الوقت.</span></div></article>
+            <article class="application-card reveal"><div class="application-art art-air"><svg viewBox="0 0 190 135" role="img" aria-label="رسم مستشعر لمراقبة جودة الهواء"><path d="M95 18v18M95 99v18M37 67h18M135 67h18M54 27l13 13M123 94l13 13M136 27l-13 13M67 94l-13 13"/><circle cx="95" cy="67" r="34"/><path class="art-glow" d="M72 70q12-19 24 0t24 0M72 80q12-19 24 0t24 0"/><circle cx="95" cy="67" r="5"/></svg></div><span class="application-index">D / 04</span><h3>مراقبة البيئة</h3><p>تفحص أجهزة الطرف قراءات جودة الهواء محلياً وتستطيع تمييز القياسات غير المعتادة لإرسال تنبيه.</p><div class="application-detail"><b>دور الطرف</b><span>فحص القراءات الأولية واختيار ما يستحق الإبلاغ أو التحليل.</span></div><div class="application-benefit"><b>فائدة محتملة</b><span>تنبيه في الموقع مع إبقاء إمكانية التحليل المكاني الأوسع في السحابة.</span></div></article>
+            <article class="application-card reveal"><div class="application-art art-building"><svg viewBox="0 0 190 135" role="img" aria-label="رسم مبنى ذكي يراقب الطاقة"><path d="M48 108V37l47-18 47 18v71z"/><path d="M81 108V82h28v26M61 49h13v13H61zM89 43h13v13H89zM117 49h13v13h-13zM61 72h13v13H61zM117 72h13v13h-13z"/><path class="art-glow" d="M95 18V8M31 108h128M32 34l9 5M154 34l-9 5"/><circle cx="95" cy="10" r="3"/></svg></div><span class="application-index">E / 05</span><h3>المباني الذكية</h3><p>تنسق المعالجة المحلية الإنارة والتكييف واستهلاك الكهرباء وفق الإشغال والظروف داخل المبنى.</p><div class="application-detail"><b>دور الطرف</b><span>تحليل قراءات وحدات المبنى واتخاذ تعديلات تشغيلية محلية.</span></div><div class="application-benefit"><b>فائدة محتملة</b><span>كشف التشغيل غير الكفء ودعم إدارة أفضل للأنظمة؛ مع قياس الطاقة الكلية.</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor flow-section" id="data-flow" aria-labelledby="flow-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">05 <span>/</span> رحلة المعلومة</p><h2 id="flow-title">كيف تسري البيانات؟</h2></div><p>اختر مرحلة في المخطط لتتعرف إلى ما يحدث، من لحظة القياس في المدينة حتى مشاركة المعلومات المختارة مع السحابة.</p></div>
+          <div class="flow-map reveal">
+            <div class="flow-steps" role="group" aria-label="مراحل تدفق البيانات">
+              <button class="flow-step is-active" type="button" data-step="0" aria-pressed="true"><span class="step-number">01</span><span class="step-icon"><svg aria-hidden="true"><use href="#icon-sensor"/></svg></span><b>جمع البيانات</b><small>من الأجهزة</small></button>
+              <span class="flow-link" aria-hidden="true"></span>
+              <button class="flow-step" type="button" data-step="1" aria-pressed="false"><span class="step-number">02</span><span class="step-icon"><svg aria-hidden="true"><use href="#icon-node"/></svg></span><b>المعالجة المحلية</b><small>عند الطرف</small></button>
+              <span class="flow-link" aria-hidden="true"></span>
+              <button class="flow-step" type="button" data-step="2" aria-pressed="false"><span class="step-number">03</span><span class="step-icon"><svg aria-hidden="true"><use href="#icon-analysis"/></svg></span><b>تحليل البيانات</b><small>وفق القواعد</small></button>
+              <span class="flow-link" aria-hidden="true"></span>
+              <button class="flow-step" type="button" data-step="3" aria-pressed="false"><span class="step-number">04</span><span class="step-icon"><svg aria-hidden="true"><use href="#icon-bolt"/></svg></span><b>قرار فوري</b><small>عند الحاجة</small></button>
+              <span class="flow-link" aria-hidden="true"></span>
+              <button class="flow-step" type="button" data-step="4" aria-pressed="false"><span class="step-number">05</span><span class="step-icon"><svg aria-hidden="true"><use href="#icon-cloud"/></svg></span><b>إرسال مختار</b><small>إلى السحابة</small></button>
+            </div>
+            <div class="flow-explanation" id="flow-explanation" aria-live="polite"><span class="explanation-kicker">المرحلة 01</span><p>تلتقط المستشعرات والعدادات والكاميرات قراءات مرتبطة بحالة المكان أو الخدمة.</p></div>
+            <svg class="flow-decoration" viewBox="0 0 760 130" aria-hidden="true"><path d="M16 65H744"/><path d="M16 83H744"/><circle cx="95" cy="65" r="4"/><circle cx="245" cy="83" r="4"/><circle cx="396" cy="65" r="4"/><circle cx="548" cy="83" r="4"/><circle cx="690" cy="65" r="4"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor energy-section dark-section" id="energy" aria-labelledby="energy-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">06 <span>/</span> الكفاءة في سياقها</p><h2 id="energy-title">كيف يمكن للطرف أن يدعم<br />كفاءة الطاقة؟</h2></div><p>قد يقلل تجنب الإرسال غير الضروري من حمل الاتصال، لكن أجهزة الطرف نفسها تستهلك كهرباء. لذلك يجب تقييم الطاقة على مستوى البنية كاملة، لا افتراض أن المعالجة المحلية أوفر دائماً.</p></div>
+          <div class="energy-grid">
+            <div class="energy-mechanisms reveal">
+              <article><span>01</span><p><b>تقليل الإرسال غير الضروري</b><small>يمكن إرسال ملخص أو تنبيه بدلاً من كل قراءة خام، إذا سمحت متطلبات الخدمة.</small></p></article>
+              <article><span>02</span><p><b>تخفيف الاتصال المتكرر</b><small>بعض القرارات المحلية لا تحتاج إلى الرجوع لكل مرة إلى خادم بعيد.</small></p></article>
+              <article><span>03</span><p><b>استجابة محلية أسرع</b><small>المعالجة القريبة قد تدعم خدمات تتطلب قراراً سريعاً.</small></p></article>
+              <article><span>04</span><p><b>إدارة بنية أذكى</b><small>تساعد البيانات التشغيلية على ضبط الإنارة والمباني واكتشاف الخلل.</small></p></article>
+              <article><span>05</span><p><b>رصد الهدر والأعطال</b><small>تحليل القراءات قد يكشف تشغيلًا غير كفء ليُعالج وفق الحالة.</small></p></article>
+            </div>
+            <div class="energy-visual reveal">
+              <div class="chart-heading"><span>علاقة مفاهيمية</span><span class="chart-tag">رسم توضيحي — بلا أرقام قياس</span></div>
+              <svg class="energy-chart" viewBox="0 0 560 330" role="img" aria-labelledby="chart-title chart-desc">
+                <title id="chart-title">رسم مفاهيمي لنقل البيانات واستهلاك الطاقة</title>
+                <desc id="chart-desc">يوضح أن زيادة نقل البيانات قد ترتبط بطاقة اتصال أعلى، وأن المعالجة الطرفية قد تخفف النقل لكنها تضيف استهلاكاً محلياً. لا يعرض الرسم أرقاماً أو نتائج تجريبية.</desc>
+                <defs><linearGradient id="chart-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#20c7e8" stop-opacity=".18"/><stop offset="1" stop-color="#20c7e8" stop-opacity="0"/></linearGradient></defs>
+                <path class="chart-grid" d="M76 42H520M76 96H520M76 150H520M76 204H520M76 258H520"/>
+                <path class="chart-axis" d="M76 32V260H525"/>
+                <path class="chart-cloud-line" d="M86 236C163 226 183 204 245 170S344 115 397 89 476 51 515 43"/>
+                <path class="chart-edge-area" d="M86 236C163 226 183 204 245 170S344 115 397 89 476 51 515 43L515 258H86Z"/>
+                <path class="chart-edge-line" d="M86 236C142 222 173 208 220 192S302 169 348 153 436 119 515 103"/>
+                <text x="292" y="310" text-anchor="middle">حجم البيانات المنقولة →</text>
+                <text x="23" y="145" text-anchor="middle" transform="rotate(-90 23 145)">طاقة الاتصال / التشغيل (مفهومياً)</text>
+              </svg>
+              <div class="chart-legend"><span><i class="legend-cloud"></i> نقل مستمر إلى السحابة</span><span><i class="legend-edge"></i> معالجة طرفية مع إرسال مختار</span></div>
+              <div class="energy-caveat"><span aria-hidden="true">!</span><p>هذا رسم تعليمي توضيحي، وليس نتيجة دراسة أو مقارنة رقمية. قد تنخفض طاقة الاتصال بينما ترتفع طاقة المعالجة الطرفية؛ والحصيلة تتغير حسب الأجهزة والشبكة والحمل.</p></div>
+            </div>
+          </div>
+          <div class="energy-equation reveal"><span>تقييم الطاقة الكلية</span><strong>الاتصال <i>+</i> المعالجة <i>+</i> تشغيل البنية</strong><small>الكفاءة تُقاس للنظام كاملاً، قبل التنفيذ وبعده.</small></div>
+        </div>
+      </section>
+
+      <section class="section section-anchor" id="comparison" aria-labelledby="comparison-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">07 <span>/</span> مقارنة عملية</p><h2 id="comparison-title">متى يناسب كل نهج؟</h2></div><p>الاختيار لا يعتمد على السرعة وحدها. موقع المعالجة والاتصال وحجم التخزين ومتطلبات التطبيق تحدد ما إذا كان الأنسب سحابياً أو طرفياً أو هجيناً.</p></div>
+          <div class="table-scroll reveal" role="region" aria-label="مقارنة بين الحوسبة السحابية والطرفية" tabindex="0"><table class="comparison-table"><thead><tr><th scope="col">المعيار</th><th scope="col">الحوسبة السحابية</th><th scope="col">الحوسبة الطرفية</th></tr></thead><tbody>
+            <tr><th scope="row">مكان المعالجة</th><td>مراكز بيانات مركزية، قد تكون بعيدة عن مصدر البيانات.</td><td>قرب الجهاز أو موقع إنتاج البيانات.</td></tr>
+            <tr><th scope="row">زمن الاستجابة</th><td>يعتمد على الشبكة والمسافة وحجم الطلب.</td><td>قد يكون أقل في القرارات المحلية، بحسب التصميم.</td></tr>
+            <tr><th scope="row">نقل البيانات</th><td>قد يتطلب إرسال تدفقات كبيرة إلى المركز.</td><td>يمكن تصفية البيانات وإرسال ما يلزم فقط.</td></tr>
+            <tr><th scope="row">قابلية التوسع</th><td>موارد مركزية قابلة للتوسع وفق المنصة والخطة.</td><td>توسّع موزع يحتاج إدارة عدد كبير من العقد.</td></tr>
+            <tr><th scope="row">الاعتماد على الاتصال</th><td>الاتصال المستقر مهم للوصول إلى الخدمات المركزية.</td><td>يمكن لبعض الوظائف أن تستمر محلياً عند انقطاع الاتصال.</td></tr>
+            <tr><th scope="row">الاستخدام الأنسب</th><td>التحليل واسع النطاق، والتخزين طويل الأمد، والتنسيق العام.</td><td>استجابة محلية، أو تحليل قريب، أو بيانات لا يلزم نقلها كاملة.</td></tr>
+          </tbody></table></div>
+          <p class="table-note"><span aria-hidden="true">↔</span> على الشاشات الصغيرة، مرّر الجدول أفقياً لعرض الأعمدة.</p>
+        </div>
+      </section>
+
+      <section class="section section-anchor dark-section" id="challenges" aria-labelledby="challenges-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">08 <span>/</span> تصميم مسؤول</p><h2 id="challenges-title">تحديات وحلول مقترحة</h2></div><p>توزيع المعالجة يضيف أجهزة ونقاط إدارة جديدة. التخطيط الأمني والتشغيلي جزء من البنية، وليس خطوة لاحقة.</p></div>
+          <div class="challenge-grid">
+            <article class="challenge-card reveal"><span class="challenge-number">01</span><h3>الأمن السيبراني</h3><p>تنتشر عقد المعالجة في مواقع وأجهزة متعددة.</p><div><b>استجابة عملية</b><span>تحديثات موثوقة، تشفير، صلاحيات محدودة، ومراقبة دورية للعقد.</span></div></article>
+            <article class="challenge-card reveal"><span class="challenge-number">02</span><h3>الخصوصية</h3><p>قد تتعامل الحساسات والكاميرات مع معلومات حساسة.</p><div><b>استجابة عملية</b><span>تقليل جمع البيانات، ومعالجتها محلياً عند الملاءمة، وإخفاء الهوية حيث يمكن.</span></div></article>
+            <article class="challenge-card reveal"><span class="challenge-number">03</span><h3>إدارة الأجهزة الموزعة</h3><p>تزيد صعوبة ضبط الإعدادات والصيانة عند تعدد المواقع.</p><div><b>استجابة عملية</b><span>إدارة مركزية للمخزون والسياسات والتحديثات مع متابعة حالة كل جهاز.</span></div></article>
+            <article class="challenge-card reveal"><span class="challenge-number">04</span><h3>تكاليف الصيانة</h3><p>تتطلب الأجهزة الطرفية تركيباً ومتابعة واستبدالاً.</p><div><b>استجابة عملية</b><span>تجربة محدودة أولاً، وتقدير تكلفة دورة حياة الجهاز قبل التوسع.</span></div></article>
+            <article class="challenge-card reveal"><span class="challenge-number">05</span><h3>موثوقية الشبكة</h3><p>قد تتذبذب تغطية الاتصال بين المواقع أو تتوقف مؤقتاً.</p><div><b>استجابة عملية</b><span>تحديد ما يستمر محلياً عند الانقطاع، ثم مزامنة البيانات عند عودة الاتصال.</span></div></article>
+            <article class="challenge-card reveal"><span class="challenge-number">06</span><h3>طاقة أجهزة الطرف</h3><p>الحوسبة والتخزين المحليان يستهلكان طاقة أيضاً.</p><div><b>استجابة عملية</b><span>اختيار أجهزة موفرة وقياس استهلاكها ضمن تقييم الطاقة الكلية للنظام.</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor hybrid-section" id="hybrid" aria-labelledby="hybrid-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">09 <span>/</span> توزيع العمل</p><h2 id="hybrid-title">قوة النهج الهجين</h2></div><p>في كثير من الحالات، يجمع النهج العملي بين قرار محلي سريع وتحليل مركزي طويل الأمد. لكل طبقة دور مختلف ضمن منظومة واحدة.</p></div>
+          <div class="hybrid-layout reveal">
+            <div class="hybrid-stack" aria-label="مخطط يوضح بنية الحوسبة الهجينة">
+              <div class="hybrid-node node-devices"><span class="node-icon"><svg aria-hidden="true"><use href="#icon-sensor"/></svg></span><div><b>أجهزة المدينة</b><small>استشعار وجمع البيانات</small></div></div>
+              <div class="hybrid-flow-label">بيانات ميدانية</div>
+              <div class="hybrid-node node-edge"><span class="node-icon"><svg aria-hidden="true"><use href="#icon-node"/></svg></span><div><b>المعالجة الطرفية</b><small>تصفية وتحليل قريب</small></div></div>
+              <div class="hybrid-branches"><div><span>قرار مباشر</span><i>↓</i><b>استجابة محلية</b></div><div><span>معلومات مختارة</span><i>↓</i><b>المنصة السحابية</b><small>تخزين طويل الأمد<br />وتحليل متقدم</small></div></div>
+            </div>
+            <div class="hybrid-roles"><article><span>01</span><div><b>الأجهزة الذكية</b><p>تلتقط بيانات الحركة والطاقة والبيئة من الميدان.</p></div></article><article><span>02</span><div><b>الطرف</b><p>يعالج ما يحتاج استجابة محلية، ويختار ما ينبغي إرساله.</p></div></article><article><span>03</span><div><b>السحابة</b><p>تجمع المعلومات عبر المدينة لتدعم التحليل المتقدم والتخزين والتخطيط.</p></div></article><p class="hybrid-note">لا تستبدل طبقةٌ أخرى؛ اختيار موقع كل مهمة يوازن بين الاستجابة والاتصال والسعة.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor findings-section dark-section" id="findings" aria-labelledby="findings-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">10 <span>/</span> خلاصة البحث</p><h2 id="findings-title">نتائج وتوصيات</h2></div><p>خلاصات مفاهيمية للتقنيات المدروسة؛ وأي قرار تطبيقي يحتاج تجربة وقياساً موثقاً في بيئته الفعلية.</p></div>
+          <div class="findings-grid">
+            <div class="finding-list reveal"><h3><span class="heading-mark">—</span> خلاصات رئيسية</h3><ul><li><span>01</span> تدعم الحوسبة الطرفية تطبيقات تتطلب زمناً منخفضاً للاستجابة.</li><li><span>02</span> قد تقلل المعالجة المحلية نقل البيانات غير الضروري.</li><li><span>03</span> يمكن أن تحسن تجاوب بعض خدمات المدينة الذكية.</li><li><span>04</span> يتوقف توفير الطاقة على بنية النظام وحجم العمل الفعلي.</li><li><span>05</span> تساعد البنية الهجينة على الموازنة بين المعالجة المحلية والتحليل المركزي.</li></ul></div>
+            <div class="recommendation-card reveal"><h3><span class="heading-mark">—</span> توصيات للتطبيق</h3><ul><li>ابدأ بمشروعات تجريبية محدودة وواضحة النطاق.</li><li>قِس استهلاك الطاقة قبل التنفيذ وبعده.</li><li>اجعل الأمن السيبراني والخصوصية ضمن التصميم.</li><li>اختر أجهزة فعالة في استهلاك الطاقة.</li><li>درّب الفرق الفنية على التشغيل والصيانة.</li><li>قيّم البنية التحتية كاملة، لا استهلاك الجهاز منفرداً.</li></ul><div class="recommendation-footer"><span aria-hidden="true">↗</span> اختبر، قِس، ثم وسّع</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor team-section" id="team" aria-labelledby="team-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">11 <span>/</span> فريق البحث</p><h2 id="team-title">الباحثون</h2></div><p>مشروع بحثي بعنوان «الحوسبة الطرفية والمدن الذكية».</p></div>
+          <div class="team-grid reveal"><article class="team-member"><span class="team-orbit" aria-hidden="true"></span><span class="team-index">01</span><h3>زياد محمد لطفي</h3></article><article class="team-member"><span class="team-orbit" aria-hidden="true"></span><span class="team-index">02</span><h3>حنان إبراهيم محمد</h3></article><article class="team-member"><span class="team-orbit" aria-hidden="true"></span><span class="team-index">03</span><h3>أميمة محمود فرج</h3></article></div>
+        </div>
+      </section>
+
+      <section class="section section-anchor references-section dark-section" id="references" aria-labelledby="references-title">
+        <div class="shell">
+          <div class="section-intro reveal"><div><p class="eyebrow">12 <span>/</span> مصادر للاستزادة</p><h2 id="references-title">المراجع</h2></div><p>روابط مؤسسية ومصادر للبحث. لا تتضمن هذه الصفحة أرقاماً تجريبية منسوبة إلى المراجع.</p></div>
+          <ol class="reference-list reveal">
+            <li><span class="reference-number">01</span><div><b>NIST — Fog Computing Conceptual Model</b><small>National Institute of Standards and Technology</small></div><a href="https://doi.org/10.6028/NIST.SP.500-325" target="_blank" rel="noopener noreferrer" aria-label="فتح مرجع NIST في نافذة جديدة">فتح المصدر <span aria-hidden="true">↗</span></a></li>
+            <li><span class="reference-number">02</span><div><b>International Energy Agency</b><small>Data centres and data transmission networks</small></div><a href="https://www.iea.org/energy-system/buildings/data-centres-and-data-transmission-networks" target="_blank" rel="noopener noreferrer" aria-label="فتح مرجع وكالة الطاقة الدولية في نافذة جديدة">فتح المصدر <span aria-hidden="true">↗</span></a></li>
+            <li><span class="reference-number">03</span><div><b>International Telecommunication Union</b><small>ITU-T Smart Sustainable Cities</small></div><a href="https://www.itu.int/en/ITU-T/ssc/" target="_blank" rel="noopener noreferrer" aria-label="فتح مرجع الاتحاد الدولي للاتصالات في نافذة جديدة">فتح المصدر <span aria-hidden="true">↗</span></a></li>
+            <li><span class="reference-number">04</span><div><b>European Commission</b><small>المفوضية الأوروبية</small></div><a href="https://commission.europa.eu/" target="_blank" rel="noopener noreferrer" aria-label="فتح موقع المفوضية الأوروبية في نافذة جديدة">فتح المصدر <span aria-hidden="true">↗</span></a></li>
+            <li><span class="reference-number">05</span><div><b>IEEE Xplore</b><small>قاعدة منشورات وأبحاث هندسية</small></div><a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener noreferrer" aria-label="فتح IEEE Xplore في نافذة جديدة">فتح المصدر <span aria-hidden="true">↗</span></a></li>
+            <li><span class="reference-number">06</span><div><b>المكتبة العامة</b><small>مرجع عام — دون عنوان كتاب أو مؤلف محدد</small></div><span class="reference-unlinked">بيانات ببليوغرافية غير متاحة</span></li>
+          </ol>
+          <p class="references-note">تُفتح الروابط الخارجية في نافذة جديدة. راجع المصدر الأصلي عند إعداد توثيق أكاديمي.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-main">
+        <div class="footer-project"><a class="footer-title" href="#home">الحوسبة الطرفية والمدن الذكية</a><p>نحو كفاءة أعلى في استهلاك الطاقة</p><div class="footer-team"><span>فريق البحث</span><b>زياد محمد لطفي</b><b>حنان إبراهيم محمد</b><b>أميمة محمود فرج</b></div></div>
+        <div class="footer-links"><h2>تصفّح البحث</h2><a href="#why">سؤال البحث</a><a href="#computing">السحابة والطرف</a><a href="#applications">التطبيقات الحضرية</a><a href="#hybrid">البنية الهجينة</a><a href="#findings">النتائج والتوصيات</a><a href="#references">المراجع</a></div>
+        <a class="footer-top" href="#home" aria-label="العودة إلى بداية الصفحة">↑ <span>العودة للأعلى</span></a>
+      </div>
+      <div class="shell footer-bottom"><span>© 2026 — مشروع بحثي تعليمي</span><span>محتوى عربي · اتجاه من اليمين إلى اليسار</span></div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة">↑</button>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="icon-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 8h4l2-3h5l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="icon-traffic" viewBox="0 0 24 24"><path d="M12 2v20M7 5h10v13H7z"/><circle cx="12" cy="8" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="16" r="1.2"/></symbol>
+      <symbol id="icon-energy" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4C10 3 4 7 4 14a6 6 0 0 0 6 6c7 0 11-7 10-16Z"/><path d="M4 21c3-5 7-8 12-11"/></symbol>
+      <symbol id="icon-transit" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12H3V6a2 2 0 0 1 2-2ZM3 12h18M7 18v2M17 18v2"/><path d="M6 7h4v3H6zM14 7h4v3h-4z"/></symbol>
+      <symbol id="icon-light" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2Z"/><path d="M12 1v2M3.5 4.5 5 6M1 12h2M21 12h2M18.5 6 20 4.5"/></symbol>
+      <symbol id="icon-building" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M2 21h20M9 21v-5h6v5"/><path d="M7 8h2M15 8h2M7 12h2M15 12h2"/></symbol>
+      <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 0 0 0-8h-.3A6 6 0 0 0 6 8a5 5 0 0 0 1 10Z"/></symbol>
+      <symbol id="icon-node" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 6.5 3 3.5m7-3.5L14 10m-7 7 3-3m7 3-3-3"/></symbol>
+      <symbol id="icon-analysis" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 2 6-7"/><path d="M16 6h4v4"/></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></symbol>
+    </svg>
+  
+  <script>
+/* ==========================================================================
+   الحوسبة الطرفية والمدن الذكية — interactions
+   Vanilla JavaScript only. No dependencies, no build step.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // Signals that script is running, so CSS can safely hide unrevealed blocks.
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  var prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var progress = document.getElementById("reading-progress");
+  var backToTop = document.getElementById("back-to-top");
+
+  /* ---------- 1. Reading progress + back-to-top visibility ---------- */
+  function onScroll() {
+    var doc = document.documentElement;
+    var scrollable = doc.scrollHeight - doc.clientHeight;
+    var percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    percent = Math.max(0, Math.min(100, percent));
+
+    if (progress) {
+      progress.style.setProperty("--progress", percent + "%");
+      progress.setAttribute("aria-valuenow", String(Math.round(percent)));
+    }
+
+    if (backToTop) {
+      backToTop.classList.toggle("is-shown", window.scrollY > 600);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- 2. Mobile navigation ---------- */
+  var menuToggle = document.getElementById("menu-toggle");
+  var navPanel = document.getElementById("main-navigation");
+
+  function closeMenu() {
+    if (!navPanel || !menuToggle) return;
+    navPanel.classList.remove("is-open");
+    menuToggle.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (menuToggle && navPanel) {
+    menuToggle.addEventListener("click", function () {
+      var open = navPanel.classList.toggle("is-open");
+      menuToggle.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    // Tapping any link inside the panel closes it again.
+    navPanel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeMenu();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
+    });
+  }
+
+  /* ---------- 3. Scroll reveal ---------- */
+  var revealables = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window) || !revealables.length) {
+    revealables.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  } else {
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+
+    revealables.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
+
+  /* ---------- 4. Workflow mode switch (cloud vs edge + cloud) ---------- */
+  var diagram = document.getElementById("workflow-diagram");
+  var workflowNote = document.getElementById("workflow-note");
+
+  var WORKFLOW_NOTES = {
+    cloud:
+      "تُرسل البيانات من أجهزة المدينة إلى المنصة السحابية للمعالجة والتخزين، ثم تعود النتائج إلى الموقع. يعتمد زمن الاستجابة هنا على الشبكة والمسافة.",
+    edge:
+      "تعالج العقدة الطرفية البيانات المناسبة محلياً، ثم ترسل إلى السحابة ما يلزم للتحليل الأوسع أو التخزين."
+  };
+
+  if (diagram) {
+    var modeButtons = Array.prototype.slice.call(diagram.querySelectorAll(".mode-button"));
+
+    modeButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var mode = button.getAttribute("data-mode");
+        if (!mode) return;
+
+        diagram.setAttribute("data-current-mode", mode);
+
+        modeButtons.forEach(function (other) {
+          var active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+
+        if (workflowNote && WORKFLOW_NOTES[mode]) {
+          workflowNote.textContent = WORKFLOW_NOTES[mode];
+        }
+      });
+    });
+  }
+
+  /* ---------- 5. Data-flow stepper ---------- */
+  var flowMap = document.querySelector(".flow-map");
+  var flowExplanation = document.getElementById("flow-explanation");
+
+  var FLOW_STEPS = [
+    {
+      kicker: "المرحلة 01",
+      text: "تلتقط المستشعرات والعدادات والكاميرات قراءات مرتبطة بحالة المكان أو الخدمة."
+    },
+    {
+      kicker: "المرحلة 02",
+      text: "تفحص عقدة قريبة القراءات الأولية، فتستبعد المكرر أو غير المهم بدل إرساله كاملاً."
+    },
+    {
+      kicker: "المرحلة 03",
+      text: "تُقارن القراءات بقواعد أو نماذج بسيطة لتحديد ما إذا كان الوضع طبيعياً أم يستحق انتباهاً."
+    },
+    {
+      kicker: "المرحلة 04",
+      text: "عند الحاجة ينفَّذ القرار محلياً بسرعة، مثل تعديل توقيت إشارة أو مستوى إنارة."
+    },
+    {
+      kicker: "المرحلة 05",
+      text: "يُرسل ملخص أو تنبيه إلى السحابة للتحليل الأوسع والتخزين طويل الأمد."
+    }
+  ];
+
+  if (flowMap && flowExplanation) {
+    var stepButtons = Array.prototype.slice.call(flowMap.querySelectorAll(".flow-step"));
+
+    stepButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var index = Number(button.getAttribute("data-step"));
+        if (isNaN(index) || !FLOW_STEPS[index]) return;
+
+        stepButtons.forEach(function (other) {
+          var active = other === button;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+
+        flowExplanation.innerHTML =
+          '<span class="explanation-kicker">' +
+          FLOW_STEPS[index].kicker +
+          "</span><p>" +
+          FLOW_STEPS[index].text +
+          "</p>";
+      });
+    });
+  }
+
+  /* ---------- 6. Highlight the section currently in view ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
+
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var linkById = {};
+    navLinks.forEach(function (link) {
+      linkById[link.getAttribute("href").slice(1)] = link;
+    });
+
+    var sectionObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var link = linkById[entry.target.id];
+          if (!link) return;
+          if (entry.isIntersecting) {
+            navLinks.forEach(function (other) {
+              other.classList.toggle("is-current", other === link);
+            });
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    Object.keys(linkById).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
